@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<h2 class="mb-4">
+Questions - {{ exam.title }}
+</h2>
+
+<div class="card p-4 shadow">
+<div class="d-flex justify-content-between mb-4">
+
+<h2>
+{{ exam.title }}
+</h2>
+
+<a
+href="{% url 'exam_list' %}"
+class="btn btn-secondary">
+
+← Back to Exams
+
+</a>
+
+</div>
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+<label>Question</label>
+<textarea
+name="question_text"
+class="form-control"
+required></textarea>
+</div>
+
+<div class="mb-3">
+<label>Option 1</label>
+<input
+type="text"
+name="option1"
+class="form-control"
+required>
+</div>
+
+<div class="mb-3">
+<label>Option 2</label>
+<input
+type="text"
+name="option2"
+class="form-control"
+required>
+</div>
+
+<div class="mb-3">
+<label>Option 3</label>
+<input
+type="text"
+name="option3"
+class="form-control"
+required>
+</div>
+
+<div class="mb-3">
+<label>Option 4</label>
+<input
+type="text"
+name="option4"
+class="form-control"
+required>
+</div>
+
+<div class="mb-3">
+<label>Correct Answer</label>
+
+<select
+name="correct_answer"
+class="form-control">
+
+<option value="option1">
+Option 1
+</option>
+
+<option value="option2">
+Option 2
+</option>
+
+<option value="option3">
+Option 3
+</option>
+
+<option value="option4">
+Option 4
+</option>
+
+</select>
+
+</div>
+
+<button
+class="btn btn-primary">
+
+Save Question
+
+</button>
+
+</form>
+<hr>
+
+<h4>
+Questions Added
+</h4>
+
+<table class="table">
+
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Correct Answer</th>
+</tr>
+
+{% for question in questions %}
+
+<tr>
+
+<td>
+{{ forloop.counter }}
+</td>
+
+<td>
+{{ question.question_text }}
+</td>
+
+<td>
+{{ question.correct_answer }}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+</div>
+
+<br>
+
+<h4>
+Existing Questions
+</h4>
+
+<table class="table table-bordered">
+
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Correct Answer</th>
+</tr>
+
+{% for question in questions %}
+
+<tr>
+
+<td>
+{{ forloop.counter }}
+</td>
+
+<td>
+{{ question.question_text }}
+</td>
+
+<td>
+{{ question.correct_answer }}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

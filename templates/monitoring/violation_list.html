@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Violations</title>
+</head>
+<body>
+
+<h1>Violation Events</h1>
+
+<hr>
+
+{% for violation in violations %}
+
+<h3>
+
+{{ violation.violation_type }}
+
+</h3>
+
+<p>
+
+{{ violation.timestamp }}
+
+</p>
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>

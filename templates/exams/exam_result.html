@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<div class="card p-5 shadow text-center">
+
+<h2>
+
+{{ exam.title }}
+
+</h2>
+
+<hr>
+
+<h1>
+
+{{ score }}/{{ total }}
+
+</h1>
+
+<h3>
+
+{{ percentage }} %
+
+</h3>
+
+<a
+href="/student-dashboard/"
+class="btn btn-primary mt-4">
+
+Back to Dashboard
+
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}

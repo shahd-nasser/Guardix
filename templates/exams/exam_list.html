@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="page-title">
+        <i class="bi bi-journal-text"></i>
+        Exam List
+    </h2>
+{% if user.userprofile.role == 'admin' or user.userprofile.role == 'instructor' %}
+
+<div class="mb-4 text-end">
+
+    <a
+        href="/create-exam/"
+        class="btn btn-success create-btn">
+
+        <i class="bi bi-plus-circle"></i>
+        Create Exam
+
+    </a>
+
+</div>
+
+{% endif %}
+    <div class="card p-4">
+
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for exam in exams %}
+
+                <tr>
+
+                    <td>{{ exam.title }}</td>
+                    <td>{{ exam.start_time }}</td>
+                    <td>{{ exam.end_time }}</td>
+<td>
+
+<div class="exam-actions">
+
+<a
+href="{% url 'add_question' exam.id %}"
+class="btn btn-success">
+
+Questions
+
+</a>
+
+<a
+href="/update-exam/{{ exam.id }}/"
+class="btn btn-warning">
+
+Update
+
+</a>
+
+<a
+href="{% url 'delete_exam' exam.id %}"
+class="btn btn-danger">
+
+Delete
+
+</a>
+
+{% if request.user.userprofile.role == 'student' %}
+
+    {% if exam.student_submitted %}
+
+        <button
+        class="btn btn-secondary"
+        disabled>
+
+        Completed
+
+        </button>
+
+    {% else %}
+
+        <a
+        href="/take-exam/{{ exam.id }}/"
+        class="btn btn-primary">
+
+        Take Exam
+
+        </a>
+
+    {% endif %}
+
+{% endif %}
+
+</div>
+
+</td>
+
+</div>
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

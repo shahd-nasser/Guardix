@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<h2 class="page-title">
+<i class="bi bi-person-circle"></i>
+My Profile
+</h2>
+
+<div class="card p-5">
+
+<div class="row">
+
+<div class="col-md-6">
+
+<h5>Username</h5>
+<p>{{ request.user.username }}</p>
+
+</div>
+
+<div class="col-md-6">
+
+<h5>Email</h5>
+<p>{{ request.user.email }}</p>
+
+</div>
+{% if user.userprofile.role == 'student' %}
+<p>
+
+Violations:
+{{ violations }}
+
+</p>
+{% endif %}
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

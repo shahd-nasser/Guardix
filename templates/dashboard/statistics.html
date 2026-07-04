@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<h2 class="page-title">
+<i class="bi bi-bar-chart"></i>
+Statistics
+</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+<div class="card dashboard-card p-4">
+<h5>Total Exams</h5>
+<div class="stat-number">
+{{ exams }}
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card dashboard-card p-4">
+<h5>Total Questions</h5>
+<div class="stat-number">
+{{ questions }}
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card dashboard-card p-4">
+<h5>Total Violations</h5>
+<div class="stat-number">
+{{ violations }}
+</div>
+</div>
+</div>
+
+</div>
+
+</div>
+{% if role == 'admin' %}
+<a href="/admin-dashboard/" class="btn btn-primary">
+    Back
+</a>
+
+{% elif role == 'instructor' %}
+<a href="/instructor-dashboard/" class="btn btn-primary">
+    Back
+</a>
+
+{% else %}
+<a href="/student-dashboard/" class="btn btn-primary">
+    Back
+</a>
+{% endif %}
+{% endblock %}

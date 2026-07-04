@@ -1,0 +1,266 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+```
+<h2 class="page-title mb-4">
+    <i class="bi bi-pencil-square"></i>
+    {{ exam.title }}
+</h2>
+
+<div class="card p-5 shadow">
+
+    <div class="alert alert-warning">
+        <strong>Time Remaining:</strong>
+        <span id="timer">
+            {{ exam.duration }}:00
+        </span>
+    </div>
+
+    <form
+        id="examForm"
+        method="POST"
+        action="{% url 'submit_exam' exam.id %}">
+
+        {% csrf_token %}
+
+        {% for question in questions %}
+
+        <div class="card p-4 mb-4">
+
+            <h5 class="mb-3">
+                {{ forloop.counter }}.
+                {{ question.question_text }}
+            </h5>
+
+            <div class="form-check mb-2">
+                <input
+                    class="form-check-input"
+                    type="radio"
+                    name="question_{{ question.id }}"
+                    value="option1">
+
+                <label class="form-check-label">
+                    {{ question.option1 }}
+                </label>
+            </div>
+
+            <div class="form-check mb-2">
+                <input
+                    class="form-check-input"
+                    type="radio"
+                    name="question_{{ question.id }}"
+                    value="option2">
+
+                <label class="form-check-label">
+                    {{ question.option2 }}
+                </label>
+            </div>
+
+            <div class="form-check mb-2">
+                <input
+                    class="form-check-input"
+                    type="radio"
+                    name="question_{{ question.id }}"
+                    value="option3">
+
+                <label class="form-check-label">
+                    {{ question.option3 }}
+                </label>
+            </div>
+
+            <div class="form-check mb-2">
+                <input
+                    class="form-check-input"
+                    type="radio"
+                    name="question_{{ question.id }}"
+                    value="option4">
+
+                <label class="form-check-label">
+                    {{ question.option4 }}
+                </label>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        <button
+            type="submit"
+            class="btn btn-success btn-lg">
+
+            Submit Exam
+
+        </button>
+
+    </form>
+
+</div>
+```
+
+</div>
+
+<script>
+
+let timeLeft = Number("{{ exam.duration }}") * 60;
+
+const timer = setInterval(function () {
+
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+
+    document.getElementById('timer').innerHTML =
+        minutes + ':' +
+        String(seconds).padStart(2, '0');
+
+    if (timeLeft <= 0) {
+
+        clearInterval(timer);
+
+        alert('Time is over! Exam will be submitted.');
+
+        document.getElementById('examForm').submit();
+
+        return;
+    }
+
+    timeLeft--;
+
+}, 1000);
+
+
+setInterval(function(){
+
+    fetch('/exam-timer/{{ exam.id }}/')
+    .then(response => response.json())
+    .then(data => {
+
+        let newTime = data.duration * 60;
+
+        if(newTime < timeLeft){
+
+            timeLeft = newTime;
+
+        }
+
+    });
+
+},5000);
+
+
+let violationLock = false;
+let examSubmitted = false;
+document.getElementById(
+    'examForm'
+).addEventListener(
+    'submit',
+    function(){
+
+        examSubmitted = true;
+
+    }
+);
+document.addEventListener(
+'visibilitychange',
+function(){
+
+    if(
+    document.visibilityState === 'hidden'
+    &&
+    !violationLock
+    &&
+    !examSubmitted
+){
+
+        violationLock = true;
+
+        fetch(
+            '/record-tab-switch/',
+            {
+                method:'POST',
+
+                headers:{
+                    'X-CSRFToken':'{{ csrf_token }}',
+                    'Content-Type':
+                    'application/x-www-form-urlencoded'
+                },
+
+                body:
+                'exam_id={{ exam.id }}'
+            }
+        );
+        let examSubmitted = false;
+
+document.getElementById(
+    'examForm'
+).addEventListener(
+    'submit',
+    function(){
+
+        examSubmitted = true;
+
+    }
+);
+        setTimeout(function(){
+
+            violationLock = false;
+
+        },1000);
+    }
+});
+
+
+document.addEventListener(
+'copy',
+function(e){
+
+    e.preventDefault();
+
+    fetch(
+        '/record-copy/',
+        {
+            method:'POST',
+
+            headers:{
+                'X-CSRFToken':'{{ csrf_token }}',
+                'Content-Type':
+                'application/x-www-form-urlencoded'
+            },
+
+            body:
+            'exam_id={{ exam.id }}'
+        }
+    );
+
+});
+
+
+document.addEventListener(
+'paste',
+function(e){
+
+    e.preventDefault();
+
+    fetch(
+        '/record-paste/',
+        {
+            method:'POST',
+
+            headers:{
+                'X-CSRFToken':'{{ csrf_token }}',
+                'Content-Type':
+                'application/x-www-form-urlencoded'
+            },
+
+            body:
+            'exam_id={{ exam.id }}'
+        }
+    );
+
+});
+
+</script>
+
+{% endblock %}

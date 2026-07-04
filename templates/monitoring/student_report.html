@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>My Cheating Report</h2>
+
+<div class="row">
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<h5>Total</h5>
+<h1>{{ total }}</h1>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<h5>Tab Switch</h5>
+<h1>{{ tab_count }}</h1>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<h5>Copy</h5>
+<h1>{{ copy_count }}</h1>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card p-3 text-center">
+<h5>Paste</h5>
+<h1>{{ paste_count }}</h1>
+</div>
+</div>
+
+</div>
+
+<br>
+
+<table class="table">
+
+<tr>
+<th>Violation</th>
+<th>Time</th>
+</tr>
+
+{% for r in reports %}
+
+<tr>
+<td>{{ r.violation_type }}</td>
+<td>{{ r.timestamp }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

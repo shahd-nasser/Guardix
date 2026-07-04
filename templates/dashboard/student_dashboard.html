@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<h2 class="page-title">
+    <i class="bi bi-mortarboard-fill"></i>
+    Student Dashboard
+</h2>
+
+<div class="row justify-content-center">
+
+<div class="col-md-5">
+
+<div class="card dashboard-card p-4">
+
+<h5>Total Exams</h5>
+
+<div class="stat-number">
+{{ total_exams }}
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-5">
+
+<div class="card dashboard-card p-4">
+
+<h5>Available Exams</h5>
+
+<div class="stat-number">
+{{ exams.count }}
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="card p-4">
+
+<h4 class="mb-4">
+My Exams
+</h4>
+
+<table class="table">
+
+<thead>
+
+<tr>
+
+<th>Exam</th>
+<th>Start</th>
+<th>End</th>
+<th></th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for exam in exams %}
+
+<tr>
+
+<td>{{ exam.title }}</td>
+<td>{{ exam.start_time }}</td>
+<td>{{ exam.end_time }}</td>
+
+<td>
+
+<a
+href="/take-exam/{{ exam.id }}/"
+class="btn btn-primary">
+
+Start Exam
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}

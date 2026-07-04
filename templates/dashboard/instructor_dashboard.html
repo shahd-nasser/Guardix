@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="page-title">
+
+        <i class="bi bi-person-workspace"></i>
+
+        Instructor Dashboard
+
+    </h2>
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <div class="card dashboard-card p-4 text-center">
+
+                <h5>Total Exams</h5>
+
+                <div class="stat-number">
+                    {{ total_exams }}
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card dashboard-card p-4 text-center">
+
+                <h5>Total Questions</h5>
+
+                <div class="stat-number">
+                    {{ total_questions }}
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <a
+            href="/cheating-report/"
+            class="text-decoration-none text-dark">
+
+                <div class="card dashboard-card p-4 text-center">
+
+                    <h5>Violations</h5>
+
+                    <div class="stat-number text-danger">
+                        {{ violations }}
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <br>
+<div class="card p-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h4 class="mb-0">
+            Recent Exams
+        </h4>
+
+        <a
+            href="/create-exam/"
+            class="btn btn-success create-btn">
+
+            <i class="bi bi-plus-circle"></i>
+            Create Exam
+
+        </a>
+
+    </div>
+
+    <table class="table">
+
+        <thead>
+            <tr>
+                <th>Exam</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for exam in recent_exams %}
+
+            <tr>
+                <td>{{ exam.title }}</td>
+                <td>{{ exam.start_time }}</td>
+                <td>{{ exam.end_time }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+    <div class="card p-4 mt-4">
+
+<h4>
+
+Student Violations Summary
+
+</h4>
+
+<table class="table">
+
+<tr>
+<th>Student</th>
+<th>Total Violations</th>
+</tr>
+
+{% for s in students %}
+
+<tr>
+
+<td>
+{{ s.student__username }}
+</td>
+
+<td>
+{{ s.total }}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<div class="d-flex justify-content-between mb-4">
+
+<h3>
+Cheating Report
+</h3>
+
+<div>
+
+<a
+href="/download-report/"
+class="btn btn-danger">
+
+<i class="bi bi-file-earmark-pdf"></i>
+Download PDF
+
+</a>
+
+<a
+href="/clear-violations/"
+class="btn btn-dark">
+
+<i class="bi bi-trash3"></i>
+Clear All
+
+</a>
+
+</div>
+
+</div>
+
+<table class="table table-striped">
+
+<thead>
+
+<tr>
+
+<th>Student</th>
+<th>Exam</th>
+<th>Violation</th>
+<th>Time</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for violation in violations %}
+
+<tr>
+
+<td>
+
+{{ violation.student.username }}
+
+</td>
+
+<td>
+
+{{ violation.exam.title }}
+
+</td>
+
+<td>
+
+<span class="badge bg-danger">
+
+{{ violation.violation_type }}
+
+</span>
+
+</td>
+
+<td>
+
+{{ violation.created_at }}
+
+</td>
+
+<td>
+
+<a
+href="{% url 'delete_violation' violation.id %}"
+class="btn btn-sm btn-danger">
+
+<i class="bi bi-trash"></i>
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

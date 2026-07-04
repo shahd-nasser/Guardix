@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<div class="card p-5 shadow">
+
+<h2>
+
+Update Exam
+
+</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+
+<label>Exam Title</label>
+
+<input
+type="text"
+name="title"
+class="form-control"
+value="{{ exam.title }}">
+
+</div>
+
+<div class="mb-3">
+
+<label>Duration</label>
+
+<input
+type="number"
+name="duration"
+class="form-control"
+value="{{ exam.duration }}">
+
+</div>
+
+<button
+class="btn btn-primary">
+
+Update
+
+</button>
+
+</form>
+<a
+href="{% url 'update_questions' exam.id %}"
+class="btn btn-warning">
+
+Update Questions
+
+</a>
+</div>
+
+</div>
+
+{% endblock %}

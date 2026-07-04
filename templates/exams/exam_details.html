@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card p-4">
+
+<h2>
+
+{{ exam.title }}
+
+</h2>
+
+<hr>
+
+<div class="row">
+
+<div class="col-md-8">
+
+<h4>
+
+Exam Information
+
+</h4>
+
+<p>
+
+Duration:
+
+{{ exam.duration }}
+
+Minutes
+
+</p>
+
+<p>
+
+This exam is monitored by Guardix.
+
+</p>
+
+<ul>
+
+<li>
+Do not switch tabs
+</li>
+
+<li>
+Do not copy content
+</li>
+
+<li>
+Do not use external devices
+</li>
+
+</ul>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card p-3">
+
+<h5>
+
+Quick Summary
+
+</h5>
+
+<p>
+
+Online Exam
+
+</p>
+
+<p>
+
+Monitoring Enabled
+
+</p>
+
+<p>
+
+Secure Session
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

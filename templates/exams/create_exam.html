@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<h2 class="page-title">
+<i class="bi bi-journal-plus"></i>
+Create Exam
+</h2>
+
+<div class="card p-5">
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+<label>Exam Title</label>
+<input
+type="text"
+name="title"
+class="form-control"
+required>
+</div>
+
+<div class="mb-3">
+<label>Duration (Minutes)</label>
+<input
+type="number"
+name="duration"
+class="form-control"
+required>
+</div>
+
+<div class="mb-3">
+<label>Start Time</label>
+<input
+type="datetime-local"
+name="start_time"
+class="form-control">
+</div>
+
+<div class="mb-3">
+<label>End Time</label>
+<input
+type="datetime-local"
+name="end_time"
+class="form-control">
+</div>
+
+<button
+class="btn btn-primary">
+
+Create Exam
+
+</button>
+
+</form>
+</div>
+
+</div>
+{% endblock %}

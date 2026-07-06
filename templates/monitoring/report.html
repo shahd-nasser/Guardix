@@ -4,100 +4,71 @@
 
 <div class="container">
 
-<div class="d-flex justify-content-between mb-4">
+<div class="d-flex justify-content-between align-items-center mb-4">
 
-<h3>
-Cheating Report
-</h3>
+    <h3>Cheating Report</h3>
 
-<div>
+    <div>
 
-<a
-href="/download-report/"
-class="btn btn-danger">
+        <a href="/download-report/" class="btn btn-danger">
+            <i class="bi bi-file-earmark-pdf"></i>
+            Download PDF
+        </a>
 
-<i class="bi bi-file-earmark-pdf"></i>
-Download PDF
+        <a href="/clear-violations/" class="btn btn-dark">
+            <i class="bi bi-trash3"></i>
+            Clear All
+        </a>
 
-</a>
-
-<a
-href="/clear-violations/"
-class="btn btn-dark">
-
-<i class="bi bi-trash3"></i>
-Clear All
-
-</a>
+    </div>
 
 </div>
 
-</div>
+<div class="card p-4">
 
-<table class="table table-striped">
+<table class="table table-striped table-hover text-center">
 
 <thead>
 
 <tr>
-
-<th>Student</th>
-<th>Exam</th>
-<th>Violation</th>
-<th>Time</th>
-<th>Action</th>
-
+    <th>Student</th>
+    <th>Exam</th>
+    <th>Score</th>
+    <th>Tab Switching</th>
+    <th>Copy</th>
+    <th>Paste</th>
+    <th>Window Blur</th>
+    <th>Total Violations</th>
 </tr>
 
 </thead>
 
 <tbody>
 
-{% for violation in violations %}
+{% for v in violations %}
 
 <tr>
 
-<td>
-
-{{ violation.student.username }}
-
-</td>
-
-<td>
-
-{{ violation.exam.title }}
-
-</td>
+<td>{{ v.student.username }}</td>
+<td>{{ v.exam.title }}</td>
+<td>{{ v.score }}</td> 
+<td>{{ v.tab_switch_count }}</td>
+<td>{{ v.copy_count }}</td>
+<td>{{ v.paste_count }}</td>
+<td>{{ v.window_blur_count }}</td>
 
 <td>
-
-<span class="badge bg-danger">
-
-{{ violation.violation_type }}
-
-</span>
-
+    <span class="badge bg-danger">
+        {{ v.total_violations }}
+    </span>
 </td>
 
-<td>
+</tr>
 
-{{ violation.created_at }}
+{% empty %}
 
-</td>
-
-<td>
-
-<a
-href="{% url 'delete_violation' violation.id %}"
-class="btn btn-sm btn-danger">
-
-<i class="bi bi-trash"></i>
-
-Delete
-
-</a>
-
-</td>
-
+<tr>
+<td colspan="8">No violations found.</td>
 </tr>
 
 {% endfor %}
@@ -105,6 +76,8 @@ Delete
 </tbody>
 
 </table>
+
+</div>
 
 </div>
 

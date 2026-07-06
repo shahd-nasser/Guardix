@@ -78,6 +78,30 @@ class StudentAnswer(models.Model):
     selected_answer = models.CharField(
         max_length=255
     )
+class ExamResult(models.Model):
+        student = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE
+    )
+        exam = models.ForeignKey(
+        Exam,
+        on_delete=models.CASCADE
+    )
+        score = models.IntegerField()
+        total_questions = models.IntegerField()
+        submitted_at = models.DateTimeField(
+        auto_now_add=True
+    )
+class Meta:
+
+        unique_together = (
+            'student',
+            'exam'
+        )
+
+def __str__(self):
+
+        return f"{self.student.username} - {self.exam.title}"
 
     
     

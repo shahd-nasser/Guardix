@@ -8,7 +8,7 @@ from monitoring.models import ViolationEvent
 from django.contrib import messages
 from accounts.models import UserProfile
 from django.http import JsonResponse
-
+from .models import ExamResult
 @login_required
 def exam_list(request):
 
@@ -118,16 +118,13 @@ def take_exam(request, exam_id):
             'questions': questions
         }
     )
+
 @login_required
 def submit_exam(request, exam_id):
 
-    exam = Exam.objects.get(
-        id=exam_id
-    )
+    exam = Exam.objects.get(id=exam_id)
 
-    questions = Question.objects.filter(
-        exam=exam
-    )
+    questions = Question.objects.filter(exam=exam)
 
     score = 0
 
@@ -138,9 +135,7 @@ def submit_exam(request, exam_id):
 
     for question in questions:
 
-        answer = request.POST.get(
-            f'question_{question.id}'
-        )
+        answer = request.POST.get(f'question_{question.id}')
 
         if answer:
 
@@ -153,12 +148,19 @@ def submit_exam(request, exam_id):
             if answer == question.correct_answer:
                 score += 1
 
+    ExamResult.objects.update_or_create(
+        student=request.user,
+        exam=exam,
+        defaults={
+            'score': score,
+            'total_questions': questions.count()
+        }
+    )
+
     request.session['score'] = score
 
-    return redirect(
-        'exam_result',
-        exam_id=exam.id
-    )
+    return redirect('exam_result', exam_id=exam.id)
+
 def upload_question_bank(request):
 
     form = UploadFileForm()
